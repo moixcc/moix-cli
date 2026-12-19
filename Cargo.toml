@@ -1,0 +1,25 @@
+[package]
+name = "moix-cli"
+version = "0.0.0"
+edition = "2024"
+authors = ["Moix Dev <dev@moix.cc>"]
+description = "Cliente para el despliegue de aplicaciones en la plataforma MOIX. "
+categories = ["development-tools", "command-line-utilities", "web-programming"]
+repository = "https://github.com/moixcc/moix-cli"
+readme = "README.md"
+license = "MIT"
+
+[[bin]]
+name = "moix"
+path = "src/main.rs"
+doc = false
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+overflow-checks = false
+
+[dependencies]

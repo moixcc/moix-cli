@@ -1,0 +1,5 @@
+dictionaries = ["en_us", "es"]
+
+words = []
+
+ignore_paths = ["target"]
