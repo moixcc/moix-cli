@@ -1,5 +1,5 @@
 dictionaries = ["en", "es"]
 
-words = []
+words = ["moix", "funtor", "nobit"]
 
 ignore_paths = ["target"]
