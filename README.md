@@ -8,13 +8,16 @@
 
 ## Ruta de desarrollo
 
-- [ ] Client - Ejecución y herramientas en local
+- Moix - Ejecución y herramientas en local
   - [ ] b64: Convertir archivos a base 64 (.txt)
+  - [ ] dev: Inicia un servidor HTTP.
+  - [ ] build: Genera un `index.html` integrando `assets`.
 
-- [ ] Funtor - Plataforma MOIX para IoT
+- Funtor - Plataforma MOIX para IoT
   - [ ] cdn: Publicar en servidor remoto archivos estáticos.
+  - [ ] deploy: Publicar en el servidor remoto usando `config.json`.
 
-- [ ] Nobit - Base de datos contable
+- Nobit - Base de datos contable
   - [ ] Aplicar metodologías contables para la administración de datos.
 
 ## Etapas de desarrollo

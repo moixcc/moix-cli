@@ -14,6 +14,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: UPX Package
+        run: winget install -e --id UPX.UPX --accept-package-agreements --accept-source-agreements
+
       - name: Rust stable
         uses: dtolnay/rust-toolchain@stable
 
@@ -24,7 +27,9 @@ jobs:
         run: cargo build --release
 
       - name: Application
-        run: cp target/release/moix.exe ./moix-windows.exe
+        run: |
+          upx --best target/release/moix.exe
+          cp target/release/moix.exe ./moix-windows.exe
 
       - name: Release
         uses: softprops/action-gh-release@v2
