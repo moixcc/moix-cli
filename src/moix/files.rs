@@ -10,8 +10,9 @@ const DIR_PATHS: [&str; 7] = [
     "data",
     "templates",
 ];
-const FILES: [[&str; 2]; 4] = [
-    [".gitignore", "index.html\ndata"],
+const FILES: [[&str; 2]; 5] = [
+    [".gitignore", "index.html\ndata\n.env"],
+    [".env", "DEV_URL=\nDEV_TOKEN="],
     ["build.html", "<html><head></head><body></body></html>"],
     ["config.json", "{}"],
     ["assets/icons.svg", "<svg></svg>"],
