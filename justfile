@@ -2,8 +2,8 @@
 all:
     just --all
 
-dev:
-    cargo run --release
+dev *ARGS:
+    cargo run --release -- {{ ARGS }}
 
 publish: format test
     cargo publish
@@ -15,7 +15,10 @@ bloat:
     cargo bloat --release --crates
 
 test:
-    cargo test --release
+    cargo test --release --doc
+
+doc:
+    cargo doc --release --open
 
 format:
     cargo fmt
@@ -28,16 +31,6 @@ tools:
     cargo install --locked \
         just cargo-bloat
 
-# MOIX
+# MOIX LOCAL
 install:
     cargo install --path .
-
-# EXAMPLE
-example:
-    moix new ./example
-
-dev-example: build-example
-    cd ./example && moix dev
-
-build-example:
-    cd ./example && moix build

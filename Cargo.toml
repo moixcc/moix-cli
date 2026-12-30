@@ -1,6 +1,6 @@
 [package]
 name = "moix-cli"
-version = "0.0.0"
+version = "0.0.1"
 edition = "2024"
 authors = ["Moix Dev <dev@moix.cc>"]
 description = "Herramienta para el despliegue de aplicaciones en la plataforma MOIX."
@@ -12,7 +12,6 @@ license = "MIT"
 [[bin]]
 name = "moix"
 path = "src/main.rs"
-doc = false
 
 [profile.release]
 opt-level = "z"
@@ -23,11 +22,18 @@ strip = true
 
 [dependencies]
 base64 = { version = "0.23.1", default-features = false, features = ["alloc"] }
-minreq = { version = "3.0.0", default-features = false, features = ["https-native-tls"] }
-nanoserde = { version = "0.2.1", default-features = false, features = ["json", "binary", "std"] }
+minreq = { version = "3.0.0", default-features = false, features = [
+    "https-native-tls",
+] }
+nanoserde = { version = "0.2.1", default-features = false, features = [
+    "json",
+    "binary",
+    "std",
+] }
 pollster = { version = "1.0.3", default-features = false }
-redb = { version = "5.0.1", default-features = false }
+redb = { version = "5.0.1", default-features = false, features = ["std"] }
 rhai = { version = "1.27.0", default-features = false }
+ruzstd = { version = "0.9.1", default-features = false }
 sha2 = { version = "0.11.3", default-features = false }
 time = { version = "0.3.55", default-features = false }
 tiny_http = { version = "0.12.0", default-features = false }

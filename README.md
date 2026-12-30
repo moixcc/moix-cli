@@ -9,6 +9,7 @@
 ## Ruta de desarrollo
 
 - Moix - Ejecución y herramientas en local
+  - [ ] new: Crea un proyecto nuevo.
   - [ ] b64: Convertir archivos a base 64 (.txt)
   - [ ] dev: Inicia un servidor HTTP.
   - [ ] build: Genera un `index.html` integrando `assets`.
