@@ -1,6 +1,6 @@
 # MOIX
 
-> Versión comprimida para
+> Versión comprimida con `upx` para
 > [Linux](https://github.com/moixcc/moix-cli/releases),
 > [Window](https://github.com/moixcc/moix-cli/releases)y
 > [MacOS](https://github.com/moixcc/moix-cli/releases)
@@ -14,17 +14,21 @@
 ## Ruta de desarrollo
 
 - Moix - Ejecución y herramientas en local
-  - [x] new: Crea un proyecto nuevo.
-  - [ ] build: Genera un `index.html` integrando `assets`.
-  - [ ] dev: Inicia un servidor HTTP.
-  - [ ] b64: Convertir archivos a `Base 64` (.txt)
+  - [x] `new DIR_NAME`: Crea un proyecto nuevo.
+  - [x] `b64 FILE_PATH`: Convertir archivos a `Base 64` (.txt)
+  - [ ] `build`: Genera un `index.html` integrando `build.html`, `assets/{css/*, js/*, icons.svg}` y `templates/*`.
+  - [ ] `dev PORT`: Inicia un servidor HTTP.
 
 - Funtor - Plataforma MOIX para IoT
-  - [ ] deploy: Publicar en el servidor remoto usando `config.json` y `dev.json`.
-  - [ ] cdn: Publicar en servidor remoto archivos estáticos.
+  - [ ] `deploy`: Publicar en el servidor remoto usando `config.json` y `dev.json`.
+  - [ ] `cdn FILE_PATH`: Publicar en servidor remoto archivos estáticos y requiere `mimetype` en `config.json`.
+  - [ ] API con el lenguaje embebido [Rhai](https://rhai.rs/) a peticiones web.
 
 - Nobit - Base de datos contable
-  - [ ] Aplicar metodologías contables para la administración de datos.
+  - [ ] Capa para aplicar metodologías contables en los datos.
+  - [ ] Capa de control de usuarios y sesiones.
+  - [ ] Capa de seguridad y herramientas.
+  - [ ] Capa de permisos a funcionalidades.
 
 ## Etapas de desarrollo
 

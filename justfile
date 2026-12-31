@@ -2,7 +2,7 @@
 all:
     just --all
 
-dev *ARGS:
+run *ARGS:
     cargo run --release -- {{ ARGS }}
 
 publish: format test
