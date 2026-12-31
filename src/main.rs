@@ -1,6 +1,9 @@
+use moix_cli::moix::tools;
 use moix_cli::*;
 use std::env;
 use std::path::PathBuf;
+
+const VERSION: &str = "0.0.1";
 
 /// Control de funcionalidades.
 fn main() -> std::io::Result<()> {
@@ -9,8 +12,17 @@ fn main() -> std::io::Result<()> {
     let path_root: PathBuf = env::current_dir()?;
 
     match refs.as_slice() {
-        ["-v"] => println!("0.0.1"),
+        // General
+        ["-v"] => println!("{}", VERSION),
+        // Moix
         ["new", dir_name] => moix::files::new_project(path_root, dir_name)?,
+        ["b64", file_path] => tools::base64_file(file_path)?,
+        ["build"] => (),
+        ["dev"] => (),
+        // Funtor
+        ["deploy"] => (),
+        ["cdn", _file_path] => (),
+        // Default
         _ => println!("Documentación en https://docs.rs/moix-cli"),
     }
 
