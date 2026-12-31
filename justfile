@@ -12,7 +12,7 @@ build: test
     cargo build --release
 
 bloat:
-    cargo bloat --release --crates
+    cargo bloat -n 3 --release --crates
 
 test:
     cargo test --release --doc

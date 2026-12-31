@@ -1,5 +1,10 @@
 # MOIX
 
+> Versión comprimida para
+> [Linux](https://github.com/moixcc/moix-cli/releases),
+> [Window](https://github.com/moixcc/moix-cli/releases)y
+> [MacOS](https://github.com/moixcc/moix-cli/releases)
+
 ## Objetivos
 
 1. Crear una aplicación optimizada para desplegar en nuestra [plataforma MOIX](https://www.moix.cc).
@@ -9,14 +14,14 @@
 ## Ruta de desarrollo
 
 - Moix - Ejecución y herramientas en local
-  - [ ] new: Crea un proyecto nuevo.
-  - [ ] b64: Convertir archivos a base 64 (.txt)
-  - [ ] dev: Inicia un servidor HTTP.
+  - [x] new: Crea un proyecto nuevo.
   - [ ] build: Genera un `index.html` integrando `assets`.
+  - [ ] dev: Inicia un servidor HTTP.
+  - [ ] b64: Convertir archivos a `Base 64` (.txt)
 
 - Funtor - Plataforma MOIX para IoT
+  - [ ] deploy: Publicar en el servidor remoto usando `config.json` y `dev.json`.
   - [ ] cdn: Publicar en servidor remoto archivos estáticos.
-  - [ ] deploy: Publicar en el servidor remoto usando `config.json`.
 
 - Nobit - Base de datos contable
   - [ ] Aplicar metodologías contables para la administración de datos.
