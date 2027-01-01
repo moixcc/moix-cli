@@ -15,7 +15,7 @@ fn main() -> io::Result<()> {
         // Moix
         ["new", dir_name] => moix::files::new_project(path_root, dir_name)?,
         ["b64", file_path] => tools::base64_file(file_path)?,
-        ["build"] => (),
+        ["build"] => moix::build::index(path_root)?,
         ["dev", port] => pollster::block_on(moix::http::server(port)),
         // Funtor
         ["deploy"] => (),

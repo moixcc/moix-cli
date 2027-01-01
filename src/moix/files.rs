@@ -11,7 +11,7 @@ const DIR_PATHS: [&str; 7] = [
     "templates",
 ];
 const FILES: [[&str; 2]; 5] = [
-    [".gitignore", "index.html\ndev.json\ndata"],
+    [".gitignore", "dev.json\nindex.*\ndata"],
     [
         "dev.json",
         r#"{"dev_url":"http://localhost:8080","dev_token":"TOKEN"}"#,
