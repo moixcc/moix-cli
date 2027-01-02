@@ -71,6 +71,8 @@ pub fn index(path_root: PathBuf) -> io::Result<()> {
 
     writer.flush()?;
 
+    println!("Generated `index.html`");
+
     Ok(())
 }
 

@@ -9,12 +9,12 @@ use std::{fs, io};
 
 pub type DevArgs = HashMap<String, String>;
 
-pub fn get_args(path_root: &PathBuf) -> io::Result<DevArgs> {
+pub fn get_dev_args(path_root: &PathBuf) -> io::Result<DevArgs> {
     let dev_str = fs::read_to_string(path_root.join("dev.json"))
-        .map_err(|_| "Se requiere `dev.json`")
+        .map_err(|_| "Required `dev.json`")
         .unwrap();
     let dev_args: DevArgs = DeJson::deserialize_json(&dev_str)
-        .map_err(|_| "Formato no valido en `dev.json`")
+        .map_err(|_| "Error format on `dev.json`")
         .unwrap();
 
     Ok(dev_args)

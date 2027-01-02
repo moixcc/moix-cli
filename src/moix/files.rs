@@ -42,5 +42,7 @@ pub fn new_project(path_root: PathBuf, dir_name: &str) -> std::io::Result<()> {
         fs::write(dir_project.join(*path), *contents).unwrap();
     });
 
+    println!("Created new project `{}`.", dir_name);
+
     Ok(())
 }
