@@ -18,7 +18,7 @@ fn main() -> io::Result<()> {
         ["build"] => moix::build::index(path_root)?,
         ["dev", port] => pollster::block_on(moix::http::server(port)),
         // Funtor
-        ["deploy"] => (),
+        ["deploy"] => funtor::deploy::put_all(path_root)?,
         ["cdn", _file_path] => (),
         // General
         ["-v"] => println!("{}", VERSION),

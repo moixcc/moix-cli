@@ -3,8 +3,9 @@ use std::io::{self, BufReader, BufWriter, Read, Write};
 use std::path::PathBuf;
 
 const CHUNK: usize = 64 * 1024; // 64 KB
-const OVERLAP: usize = 8;
+const OVERLAP: usize = 8; // </head> o </body>
 
+/// Genera un bundle index.html con build.html y sus assets.
 pub fn index(path_root: PathBuf) -> io::Result<()> {
     let build_html = File::open(path_root.join("build.html"))?;
     let index_html = File::create(path_root.join("index.html"))?;
@@ -21,6 +22,7 @@ pub fn index(path_root: PathBuf) -> io::Result<()> {
     let before_body = r#"<svg></svg><template></template>"#.as_bytes();
 
     loop {
+        // Final del archivo
         if !eof {
             let n = reader.read(&mut buf[filled..])?;
             eof = n == 0;
@@ -37,6 +39,8 @@ pub fn index(path_root: PathBuf) -> io::Result<()> {
         };
         let mut cur = 0;
 
+        // TODO: eliminar espacios repetidos, saltos de línea
+        // TODO: de ser posible copiar con menos uso de memoria
         while cur < safe_end {
             let slice = &buf[cur..filled];
             let head = (!done_head).then(|| find_ci(slice, b"</head>")).flatten();
@@ -70,6 +74,7 @@ pub fn index(path_root: PathBuf) -> io::Result<()> {
     Ok(())
 }
 
+/// Busca coincidencias en `&[u8]`
 fn find_ci(haystack: &[u8], needle: &[u8]) -> Option<usize> {
     haystack.windows(needle.len()).position(|w| {
         w.iter()

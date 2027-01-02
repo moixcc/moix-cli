@@ -11,10 +11,10 @@ const DIR_PATHS: [&str; 7] = [
     "templates",
 ];
 const FILES: [[&str; 2]; 5] = [
-    [".gitignore", "dev.json\nindex.*\ndata"],
+    [".gitignore", "index.html\ndev.json\ndata"],
     [
         "dev.json",
-        r#"{"dev_url":"http://localhost:8080","dev_token":"TOKEN"}"#,
+        r#"{"dev_url":"https://httpbin.org/put#","dev_token":"TOKEN"}"#,
     ],
     ["build.html", "<html><head></head><body></body></html>"],
     ["config.json", "{}"],
